@@ -24,6 +24,7 @@ buildFuture       = false
   explainers = "/explainers/:slug/"
   reference  = "/reference/:slug/"
   toolkits   = "/toolkits/:slug/"
+  know-man   = "/know-man/:slug/"
 
 # ── Taxonomies ──
 [taxonomies]
@@ -77,13 +78,15 @@ buildFuture       = false
   email         = "know@imbila.ai"
   workerBaseURL = "https://know-api.imbila.ai"   # Cloudflare Worker endpoint
 
-  # Brand colours
+  # Brand colours (brand.imbila.ai v3.0)
   [params.colors]
-    navy   = "#1B2A4A"
-    teal   = "#2A9D8F"
-    orange = "#E76F51"
-    cream  = "#F4F1DE"
-    dark   = "#264653"
+    honey      = "#EDAF42"
+    honeyDark  = "#C8922F"
+    honeyDeep  = "#A67720"
+    black      = "#0A0A0A"
+    blackSoft  = "#1A1A1A"
+    grey600    = "#555555"
+    white      = "#FAFAFA"
 
   # Social / SEO
   [params.social]

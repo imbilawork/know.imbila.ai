@@ -6,13 +6,18 @@ on:
   pull_request:
     branches: [main]
 
+  # Allow content repos to trigger a rebuild via repository_dispatch
+  repository_dispatch:
+    types: [content-updated]
+
+  # Allow manual trigger
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0  # Needed for .GitInfo
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
@@ -20,13 +25,15 @@ jobs:
           hugo-version: 'latest'
           extended: true
 
+      - name: Assemble content from external repos
+        run: ./scripts/assemble-content.sh
+        env:
+          # If content repos are private, set a PAT with repo access
+          # GIT_TOKEN: ${{ secrets.CONTENT_REPO_TOKEN }}
+          GIT_TERMINAL_PROMPT: 0
+
       - name: Build site
         run: hugo --minify
-
-      - name: Validate HTML
-        run: |
-          # Basic validation — check for broken internal links
-          grep -r 'href="/' public/ --include="*.html" | grep -v 'http' | head -20 || true
 
       - name: Validate JSON outputs
         run: |

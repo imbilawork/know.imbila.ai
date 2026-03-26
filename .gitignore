@@ -3,6 +3,10 @@ public/
 resources/
 .hugo_build.lock
 
+# Assembled content (pulled from content repos at build time)
+content/
+.content-cache/
+
 # Node (Workers)
 node_modules/
 workers/node_modules/

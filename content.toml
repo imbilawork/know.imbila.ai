@@ -1,0 +1,34 @@
+# ══════════════════════════════════════════════════════════════
+# know.imbila.ai — Content Source Registry
+# Maps external content repos to Hugo content sections.
+# The build script (scripts/assemble-content.sh) reads this file
+# and clones/pulls each repo into the correct /content/ subdirectory.
+# ══════════════════════════════════════════════════════════════
+
+# ── Imbila's own content library ──
+[[source]]
+name    = "imbila-know-content"
+repo    = "https://github.com/imbilawork/know-imbila-content.git"
+branch  = "main"
+path    = "/"                    # Root of the content repo maps to...
+target  = "/"                    # ...root of Hugo /content/ (preserves subdirs)
+enabled = true
+
+# ── Example: pull in an external open-source manual ──
+# [[source]]
+# name    = "awesome-llm-guide"
+# repo    = "https://github.com/someuser/llm-guide.git"
+# branch  = "main"
+# path    = "/docs"              # Only pull from /docs in that repo
+# target  = "/manuals/llm-guide" # Mount under /content/manuals/llm-guide/
+# adapter = "markdown-passthrough"  # Optional: transform format
+# enabled = false
+
+# ── Example: community contributions repo ──
+# [[source]]
+# name    = "know-community"
+# repo    = "https://github.com/imbilawork/know-community-content.git"
+# branch  = "main"
+# path    = "/"
+# target  = "/"
+# enabled = false

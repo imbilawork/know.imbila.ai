@@ -1,0 +1,82 @@
+{{ define "main" }}
+<article class="content-page" itemscope itemtype="https://schema.org/TechArticle">
+  <header class="content-header">
+    <div class="container">
+      {{/* Breadcrumbs */}}
+      <nav aria-label="Breadcrumb" class="breadcrumbs">
+        <ol>
+          <li><a href="/">Home</a></li>
+          {{ with .CurrentSection }}<li><a href="{{ .Permalink }}">{{ .Title }}</a></li>{{ end }}
+          <li aria-current="page">{{ .Title }}</li>
+        </ol>
+      </nav>
+
+      {{/* Meta badges */}}
+      <div class="content-meta-badges">
+        {{ with .Params.access_tier }}
+          <span class="badge badge--{{ . }}">{{ . | title }}</span>
+        {{ end }}
+        {{ with .Params.difficulty }}
+          <span class="badge badge--difficulty">{{ . | title }}</span>
+        {{ end }}
+        {{ range .Params.topics }}
+          <a href="{{ "topics/" | absURL }}{{ . | urlize }}/" class="badge badge--topic">{{ . }}</a>
+        {{ end }}
+      </div>
+
+      <h1 itemprop="headline">{{ .Title }}</h1>
+
+      {{ with .Description }}
+        <p class="content-description" itemprop="description">{{ . }}</p>
+      {{ end }}
+
+      <div class="content-meta">
+        <span itemprop="author">{{ .Params.author | default .Site.Params.author }}</span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}" itemprop="datePublished">
+          {{ .Date.Format "2 January 2006" }}
+        </time>
+        {{ with .Params.lastmod }}
+          <time datetime="{{ . }}" itemprop="dateModified">(Updated {{ dateFormat "2 January 2006" . }})</time>
+        {{ end }}
+        {{ with .Params.reading_time }}
+          <span class="reading-time">{{ . }} min read</span>
+        {{ else }}
+          <span class="reading-time">{{ math.Round (div (countwords .Content) 200.0) }} min read</span>
+        {{ end }}
+      </div>
+    </div>
+  </header>
+
+  {{/* Table of contents (always visible, even for gated content) */}}
+  {{ if .Params.toc | default true }}
+    <nav class="toc" aria-label="Table of Contents">
+      <div class="container">
+        <details open>
+          <summary><strong>Contents</strong></summary>
+          {{ .TableOfContents }}
+        </details>
+      </div>
+    </nav>
+  {{ end }}
+
+  {{/* Content body */}}
+  <div class="content-body container" itemprop="articleBody">
+    {{ .Content }}
+  </div>
+
+  {{/* Related content */}}
+  {{ $related := .Site.RegularPages.Related . | first 3 }}
+  {{ with $related }}
+    <aside class="related-content">
+      <div class="container">
+        <h2>Related Content</h2>
+        <div class="related-grid">
+          {{ range . }}
+            {{ partial "content-card.html" . }}
+          {{ end }}
+        </div>
+      </div>
+    </aside>
+  {{ end }}
+</article>
+{{ end }}

@@ -1,0 +1,44 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="site-name">Imbila <strong>Know</strong></span>
+      <p>{{ .Site.Params.description }}</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <div class="footer-col">
+        <h3>Library</h3>
+        <ul role="list">
+          {{ range .Site.Menus.main }}
+            <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Imbila.AI</h3>
+        <ul role="list">
+          <li><a href="https://imbila.ai">Main site</a></li>
+          <li><a href="https://blog.imbila.ai">Blog</a></li>
+          <li><a href="https://push.imbila.ai">Push</a></li>
+          <li><a href="https://imbila.ai/contact_us/">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Connect</h3>
+        <ul role="list">
+          {{ with .Site.Params.social.twitter }}<li><a href="https://x.com/{{ . }}" rel="noopener">Twitter / X</a></li>{{ end }}
+          {{ with .Site.Params.social.linkedin }}<li><a href="https://linkedin.com/{{ . }}" rel="noopener">LinkedIn</a></li>{{ end }}
+          {{ with .Site.Params.social.github }}<li><a href="https://github.com/{{ . }}" rel="noopener">GitHub</a></li>{{ end }}
+          <li><a href="/index.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ now.Year }} {{ .Site.Params.organisation }}. Content licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a> unless noted.</p>
+      <p class="footer-agent">
+        <a href="/llms.txt">llms.txt</a> · <a href="/index.json">API</a> · <a href="/sitemap.xml">Sitemap</a>
+      </p>
+    </div>
+  </div>
+</footer>

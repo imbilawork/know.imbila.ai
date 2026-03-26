@@ -1,0 +1,27 @@
+# {{ .Site.Title }}
+
+> {{ .Site.Params.description }}
+
+## About
+
+Imbila Know is a free, agent-friendly technical library maintained by {{ .Site.Params.organisation }}.
+Content is available in HTML, JSON, and via API at {{ .Site.BaseURL }}api/
+Authentication is not required for free-tier content.
+
+## API
+
+- Content index: {{ .Site.BaseURL }}index.json
+- Content item: {{ .Site.BaseURL }}api/content/{type}/{slug}
+- Search: {{ .Site.BaseURL }}api/search?q={query}
+- Sitemap: {{ .Site.BaseURL }}sitemap.xml
+
+## Content
+{{ range $name := slice "manuals" "reports" "explainers" "reference" "toolkits" }}
+{{ $sec := site.GetPage (printf "/%s" $name) }}
+{{ with $sec }}
+### {{ .Title }}
+{{ range .Pages }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description }} | access:{{ .Params.access_tier | default "free" }} | topics:{{ delimit (.Params.topics | default (slice)) "," }}
+{{- end }}
+{{ end }}
+{{- end }}

@@ -1,0 +1,62 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="container">
+    <h1>{{ .Site.Params.tagline | default "Know more. Build smarter." }}</h1>
+    <p class="hero-subtitle">{{ .Site.Params.description }}</p>
+    <div class="hero-search">
+      <form action="/search/" method="get" role="search">
+        <label for="hero-q" class="sr-only">Search the library</label>
+        <input type="search" id="hero-q" name="q" placeholder="Search manuals, reports, explainers…" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{{/* Content sections */}}
+{{ $sections := slice "manuals" "explainers" "reports" "reference" }}
+{{ range $sectionName := $sections }}
+  {{ $section := site.GetPage (printf "/%s" $sectionName) }}
+  {{ with $section }}
+    {{ $pages := .Pages | first 4 }}
+    {{ if gt (len $pages) 0 }}
+      <section class="home-section">
+        <div class="container">
+          <div class="section-heading">
+            <h2>{{ .Title }}</h2>
+            <a href="{{ .Permalink }}" class="view-all">View all →</a>
+          </div>
+          <div class="content-grid">
+            {{ range $pages }}
+              {{ partial "content-card.html" . }}
+            {{ end }}
+          </div>
+        </div>
+      </section>
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* CTA: Email signup for non-authenticated */}}
+<section class="cta-section">
+  <div class="container">
+    <h2>Unlock the full library</h2>
+    <p>Enter your email to access complete manuals, reports, and premium explainers. No password needed — we'll send you a code.</p>
+    <button class="btn btn--primary" data-auth-trigger>Get access</button>
+  </div>
+</section>
+
+{{/* Topics cloud */}}
+<section class="topics-section">
+  <div class="container">
+    <h2>Browse by topic</h2>
+    <div class="topic-cloud">
+      {{ range .Site.Taxonomies.topics }}
+        <a href="{{ .Page.Permalink }}" class="topic-tag">
+          {{ .Page.Title }} <span class="topic-count">{{ .Count }}</span>
+        </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

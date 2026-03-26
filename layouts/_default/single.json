@@ -1,0 +1,21 @@
+{{/* JSON output for individual content pages — consumed by API and agents */}}
+{
+  "title": {{ .Title | jsonify }},
+  "slug": {{ .File.ContentBaseName | jsonify }},
+  "url": {{ .Permalink | jsonify }},
+  "type": {{ .Type | jsonify }},
+  "access_tier": {{ (.Params.access_tier | default "free") | jsonify }},
+  "description": {{ .Description | jsonify }},
+  "author": {{ (.Params.author | default .Site.Params.author) | jsonify }},
+  "date": {{ .Date.Format "2006-01-02" | jsonify }},
+  {{ with .Params.lastmod }}"lastmod": {{ . | jsonify }},{{ end }}
+  "reading_time": {{ with .Params.reading_time }}{{ . }}{{ else }}{{ math.Round (div (countwords .Content) 200.0) }}{{ end }},
+  "word_count": {{ countwords .Content }},
+  "topics": {{ .Params.topics | default (slice) | jsonify }},
+  "industries": {{ .Params.industries | default (slice) | jsonify }},
+  "difficulty": {{ (.Params.difficulty | default "beginner") | jsonify }},
+  "preview_sections": {{ .Params.preview_sections | default 1 }},
+  "content_html": {{ .Content | jsonify }},
+  "content_plain": {{ .Plain | jsonify }},
+  "table_of_contents": {{ .TableOfContents | jsonify }}
+}

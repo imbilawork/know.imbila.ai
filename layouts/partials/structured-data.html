@@ -1,0 +1,47 @@
+{{/* JSON-LD Structured Data */}}
+{{ if .IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ .Site.Title }}",
+  "url": "{{ .Site.BaseURL }}",
+  "description": "{{ .Site.Params.description }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ .Site.Params.organisation }}",
+    "url": "https://imbila.ai"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "{{ .Site.BaseURL }}search/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+{{ else if .IsPage }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "{{ .Title }}",
+  "description": "{{ .Description }}",
+  "url": "{{ .Permalink }}",
+  "datePublished": "{{ .Date.Format "2006-01-02" }}",
+  {{ with .Params.lastmod }}"dateModified": "{{ . }}",{{ end }}
+  "author": {
+    "@type": "Person",
+    "name": "{{ .Params.author | default .Site.Params.author }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ .Site.Params.organisation }}"
+  },
+  "isAccessibleForFree": {{ if eq (.Params.access_tier | default "free") "free" }}true{{ else }}false{{ end }},
+  {{ with .Params.topics }}"keywords": "{{ delimit . ", " }}",{{ end }}
+  "proficiencyLevel": "{{ .Params.difficulty | default "beginner" }}",
+  "wordCount": {{ countwords .Content }},
+  "inLanguage": "en"
+}
+</script>
+{{ end }}

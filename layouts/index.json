@@ -1,0 +1,39 @@
+{{/* Home page JSON — full site content index for API consumers and agents */}}
+{
+  "site": {{ .Site.Title | jsonify }},
+  "url": {{ .Site.BaseURL | jsonify }},
+  "description": {{ .Site.Params.description | jsonify }},
+  "llms_txt": "{{ .Site.BaseURL }}llms.txt",
+  "api_base": "{{ .Site.BaseURL }}api/",
+  "total_content": {{ len .Site.RegularPages }},
+  "sections": {
+    {{- $sections := slice "manuals" "reports" "explainers" "reference" "toolkits" }}
+    {{- range $i, $name := $sections }}
+    {{- $sec := site.GetPage (printf "/%s" $name) }}
+    {{- if $sec }}
+    {{- if $i }},{{ end }}
+    {{ $name | jsonify }}: {
+      "url": {{ $sec.Permalink | jsonify }},
+      "count": {{ len $sec.Pages }},
+      "items": [
+        {{- range $j, $p := $sec.Pages }}
+        {{- if $j }},{{ end }}
+        {
+          "title": {{ $p.Title | jsonify }},
+          "url": {{ $p.Permalink | jsonify }},
+          "access_tier": {{ ($p.Params.access_tier | default "free") | jsonify }},
+          "description": {{ $p.Description | jsonify }}
+        }
+        {{- end }}
+      ]
+    }
+    {{- end }}
+    {{- end }}
+  },
+  "topics": [
+    {{- range $i, $t := .Site.Taxonomies.topics }}
+    {{- if $i }},{{ end }}
+    { "name": {{ $t.Page.Title | jsonify }}, "url": {{ $t.Page.Permalink | jsonify }}, "count": {{ $t.Count }} }
+    {{- end }}
+  ]
+}

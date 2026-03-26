@@ -1,0 +1,129 @@
+# ══════════════════════════════════════════════════════════════
+# know.imbila.ai — Hugo Configuration
+# Agent-Friendly Content Library
+# ══════════════════════════════════════════════════════════════
+
+baseURL       = "https://know.imbila.ai/"
+languageCode  = "en"
+title         = "Imbila Know — Technical Library"
+# No theme — using project-level layouts directly
+
+# ── Build settings ──
+enableRobotsTXT   = true
+enableGitInfo     = false                    # Set to true once repo is linked to GitHub
+summarylength     = 40
+paginate          = 20
+rssLimit          = 50
+buildDrafts       = false
+buildFuture       = false
+
+# ── Permalink structure ──
+[permalinks]
+  manuals    = "/manuals/:slug/"
+  reports    = "/reports/:slug/"
+  explainers = "/explainers/:slug/"
+  reference  = "/reference/:slug/"
+  toolkits   = "/toolkits/:slug/"
+
+# ── Taxonomies ──
+[taxonomies]
+  topic      = "topics"
+  industry   = "industries"
+  difficulty = "difficulties"
+
+# ── Output formats ──
+[outputFormats]
+  [outputFormats.JSON]
+    mediaType    = "application/json"
+    baseName     = "index"
+    isPlainText  = true
+    notAlternative = true
+
+  [outputFormats.LLMS]
+    mediaType    = "text/plain"
+    baseName     = "llms"
+    isPlainText  = true
+    notAlternative = true
+
+  [outputFormats.SearchIndex]
+    mediaType    = "application/json"
+    baseName     = "search-index"
+    isPlainText  = true
+    notAlternative = true
+
+# ── Which pages get which outputs ──
+[outputs]
+  home     = ["HTML", "RSS", "JSON", "LLMS", "SearchIndex"]
+  section  = ["HTML", "RSS", "JSON"]
+  page     = ["HTML", "JSON"]
+
+# ── Markup ──
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true                          # Allow raw HTML in content (for interactive explainers)
+  [markup.highlight]
+    codeFences  = true
+    guessSyntax = false
+    lineNos     = false
+    style       = "dracula"
+
+# ── Site params ──
+[params]
+  description   = "Free and open technical manuals, reports, and explainers for South African technology leaders."
+  author        = "Craig Leppan"
+  organisation  = "Imbila.AI"
+  tagline       = "Know more. Build smarter."
+  email         = "know@imbila.ai"
+  workerBaseURL = "https://know-api.imbila.ai"   # Cloudflare Worker endpoint
+
+  # Brand colours
+  [params.colors]
+    navy   = "#1B2A4A"
+    teal   = "#2A9D8F"
+    orange = "#E76F51"
+    cream  = "#F4F1DE"
+    dark   = "#264653"
+
+  # Social / SEO
+  [params.social]
+    twitter  = "imbilaai"
+    linkedin = "company/imbila-ai"
+    github   = "imbilawork"
+
+  # Content gating defaults
+  [params.gating]
+    previewSections = 1                      # Number of free sections before gate
+    loginMessage    = "Enter your email to unlock the full content — no password needed."
+    paidMessage     = "This content is available to Imbila Pro subscribers."
+
+# ── Menus ──
+[[menus.main]]
+  name   = "Manuals"
+  url    = "/manuals/"
+  weight = 10
+
+[[menus.main]]
+  name   = "Reports"
+  url    = "/reports/"
+  weight = 20
+
+[[menus.main]]
+  name   = "Explainers"
+  url    = "/explainers/"
+  weight = 30
+
+[[menus.main]]
+  name   = "Reference"
+  url    = "/reference/"
+  weight = 40
+
+[[menus.main]]
+  name   = "Topics"
+  url    = "/topics/"
+  weight = 50
+
+# ── Security (CSP headers are handled by Cloudflare, but good to document) ──
+[security]
+  [security.funcs]
+    getenv = ["^HUGO_"]

@@ -1,0 +1,29 @@
+{{/*
+  Gated content shortcode.
+  Usage: {{< gated tier="email" >}} content here {{< /gated >}}
+  Tiers: email, paid
+  The Worker replaces the placeholder with actual content for authed users.
+*/}}
+{{ $tier := .Get "tier" | default "email" }}
+<div class="gated-block" data-tier="{{ $tier }}">
+  {{/* Placeholder shown to unauthenticated users — replaced by Worker for authed sessions */}}
+  <div class="gated-placeholder" data-gated-placeholder>
+    <div class="gated-lock">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      {{ if eq $tier "paid" }}
+        <p><strong>Premium content</strong></p>
+        <p>{{ .Page.Site.Params.gating.paidMessage }}</p>
+      {{ else }}
+        <p><strong>This section requires a free account</strong></p>
+        <p>{{ .Page.Site.Params.gating.loginMessage }}</p>
+      {{ end }}
+      <button class="btn btn--primary btn--small" data-auth-trigger>
+        {{ if eq $tier "paid" }}Subscribe{{ else }}Unlock with email{{ end }}
+      </button>
+    </div>
+  </div>
+  {{/* Actual content — hidden by default, revealed by Worker injection or JS after auth */}}
+  <div class="gated-content" data-gated-content hidden>
+    {{ .Inner }}
+  </div>
+</div>

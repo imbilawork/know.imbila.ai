@@ -1,0 +1,26 @@
+{{/* Content card — used in grids and related content */}}
+<article class="content-card" data-topic="{{ delimit .Params.topics "," }}" data-difficulty="{{ .Params.difficulty }}" data-access="{{ .Params.access_tier | default "free" }}">
+  {{ with .Params.image }}
+    <img src="{{ . | relURL }}" alt="" class="content-card-image" loading="lazy">
+  {{ end }}
+  <div class="content-card-body">
+    <div class="content-card-meta">
+      {{ with .Params.access_tier }}
+        <span class="badge badge--{{ . }}">{{ . | title }}</span>
+      {{ end }}
+      <span class="content-card-type">{{ .Type | title }}</span>
+    </div>
+    <h3 class="content-card-title">
+      <a href="{{ .Permalink }}">{{ .Title }}</a>
+    </h3>
+    <p class="content-card-desc">{{ .Description | truncate 160 }}</p>
+    <div class="content-card-footer">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+      {{ with .Params.reading_time }}
+        <span>{{ . }} min read</span>
+      {{ else }}
+        <span>{{ math.Round (div (countwords .Content) 200.0) }} min read</span>
+      {{ end }}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,35 @@
+User-agent: *
+Allow: /
+Sitemap: {{ .Site.BaseURL }}sitemap.xml
+
+# Agent-friendly: llms.txt manifest
+# See https://know.imbila.ai/llms.txt
+
+# AI agents are welcome to index and reference this content
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Anthropic-AI
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# Block common bad bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /

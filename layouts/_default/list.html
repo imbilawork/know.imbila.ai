@@ -1,0 +1,52 @@
+{{ define "main" }}
+<section class="section-listing">
+  <div class="container">
+    <header class="section-header">
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="section-description">{{ . }}</p>{{ end }}
+      {{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
+    </header>
+
+    {{/* Filter bar */}}
+    <div class="filter-bar" data-filter-container>
+      <div class="filter-group">
+        <label for="filter-topic">Topic</label>
+        <select id="filter-topic" data-filter="topic">
+          <option value="">All topics</option>
+          {{ range .Site.Taxonomies.topics }}
+            <option value="{{ .Page.Title | urlize }}">{{ .Page.Title }} ({{ .Count }})</option>
+          {{ end }}
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-difficulty">Difficulty</label>
+        <select id="filter-difficulty" data-filter="difficulty">
+          <option value="">All levels</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-access">Access</label>
+        <select id="filter-access" data-filter="access">
+          <option value="">All</option>
+          <option value="free">Free</option>
+          <option value="email">Email</option>
+          <option value="paid">Premium</option>
+        </select>
+      </div>
+    </div>
+
+    {{/* Content grid */}}
+    <div class="content-grid">
+      {{ range .Pages }}
+        {{ partial "content-card.html" . }}
+      {{ end }}
+    </div>
+
+    {{/* Pagination */}}
+    {{ template "_internal/pagination.html" . }}
+  </div>
+</section>
+{{ end }}

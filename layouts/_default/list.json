@@ -1,0 +1,24 @@
+{{/* JSON output for section listing pages — content index for API */}}
+{
+  "section": {{ .Title | jsonify }},
+  "url": {{ .Permalink | jsonify }},
+  "description": {{ .Description | jsonify }},
+  "total": {{ len .Pages }},
+  "items": [
+    {{- range $i, $p := .Pages }}
+    {{- if $i }},{{ end }}
+    {
+      "title": {{ $p.Title | jsonify }},
+      "slug": {{ $p.File.ContentBaseName | jsonify }},
+      "url": {{ $p.Permalink | jsonify }},
+      "type": {{ $p.Type | jsonify }},
+      "access_tier": {{ ($p.Params.access_tier | default "free") | jsonify }},
+      "description": {{ $p.Description | jsonify }},
+      "date": {{ $p.Date.Format "2006-01-02" | jsonify }},
+      "topics": {{ $p.Params.topics | default (slice) | jsonify }},
+      "difficulty": {{ ($p.Params.difficulty | default "beginner") | jsonify }},
+      "reading_time": {{ with $p.Params.reading_time }}{{ . }}{{ else }}{{ math.Round (div (countwords $p.Content) 200.0) }}{{ end }}
+    }
+    {{- end }}
+  ]
+}

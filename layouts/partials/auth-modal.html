@@ -1,0 +1,40 @@
+{{/* Email auth modal — shown when user clicks a gated content trigger */}}
+<div id="auth-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-content">
+    <button class="modal-close" data-modal-close aria-label="Close">&times;</button>
+
+    {{/* Step 1: Email entry */}}
+    <div id="auth-step-email" class="auth-step">
+      <h2 id="auth-modal-title">Unlock full content</h2>
+      <p>{{ .Site.Params.gating.loginMessage }}</p>
+      <form id="auth-email-form">
+        <label for="auth-email" class="sr-only">Email address</label>
+        <input type="email" id="auth-email" name="email" placeholder="you@company.com" required autocomplete="email">
+        <button type="submit" class="btn btn--primary">Send me a code</button>
+      </form>
+      <p class="auth-note">We'll send a 6-digit code. No passwords, no spam.</p>
+    </div>
+
+    {{/* Step 2: Code entry */}}
+    <div id="auth-step-code" class="auth-step" hidden>
+      <h2>Check your email</h2>
+      <p>We've sent a 6-digit code to <span id="auth-email-display"></span></p>
+      <form id="auth-code-form">
+        <label for="auth-code" class="sr-only">Verification code</label>
+        <input type="text" id="auth-code" name="code" placeholder="000000" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" required autocomplete="one-time-code">
+        <button type="submit" class="btn btn--primary">Verify</button>
+      </form>
+      <p class="auth-note"><button type="button" class="link-btn" id="auth-resend">Resend code</button> · <button type="button" class="link-btn" id="auth-change-email">Use different email</button></p>
+    </div>
+
+    {{/* Step 3: Success */}}
+    <div id="auth-step-success" class="auth-step" hidden>
+      <h2>You're in</h2>
+      <p>Full content unlocked. This page will refresh in a moment.</p>
+    </div>
+
+    {{/* Error display */}}
+    <div id="auth-error" class="auth-error" hidden role="alert"></div>
+  </div>
+</div>

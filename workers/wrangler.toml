@@ -1,0 +1,36 @@
+# ══════════════════════════════════════════
+# know.imbila.ai — Cloudflare Worker Config
+# ══════════════════════════════════════════
+
+name = "know-imbila-api"
+main = "src/index.js"
+compatibility_date = "2024-12-01"
+
+# Routes — Worker sits in front of Pages
+routes = [
+  { pattern = "know.imbila.ai/api/*", zone_name = "imbila.ai" }
+]
+
+# KV Namespace bindings
+[[kv_namespaces]]
+binding = "AUTH_CODES"
+id = ""  # Fill after `wrangler kv:namespace create AUTH_CODES`
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = ""  # Fill after `wrangler kv:namespace create SESSIONS`
+
+[[kv_namespaces]]
+binding = "RATE_LIMITS"
+id = ""  # Fill after `wrangler kv:namespace create RATE_LIMITS`
+
+# Secrets (set via `wrangler secret put`)
+# JWT_SECRET     — Random 64-char string for signing JWTs
+# RESEND_API_KEY — Resend API key (re_xxxx)
+
+# Environment-specific overrides
+[env.staging]
+name = "know-imbila-api-staging"
+routes = [
+  { pattern = "staging.know.imbila.ai/api/*", zone_name = "imbila.ai" }
+]

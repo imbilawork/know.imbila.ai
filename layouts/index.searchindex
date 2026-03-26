@@ -1,0 +1,17 @@
+{{/* Pre-built search index — loaded client-side for instant search */}}
+[
+  {{- range $i, $p := .Site.RegularPages }}
+  {{- if $i }},{{ end }}
+  {
+    "title": {{ $p.Title | jsonify }},
+    "url": {{ $p.RelPermalink | jsonify }},
+    "description": {{ $p.Description | jsonify }},
+    "type": {{ $p.Type | jsonify }},
+    "access_tier": {{ ($p.Params.access_tier | default "free") | jsonify }},
+    "topics": {{ $p.Params.topics | default (slice) | jsonify }},
+    "difficulty": {{ ($p.Params.difficulty | default "beginner") | jsonify }},
+    "date": {{ $p.Date.Format "2006-01-02" | jsonify }},
+    "content": {{ $p.Plain | truncate 500 | jsonify }}
+  }
+  {{- end }}
+]

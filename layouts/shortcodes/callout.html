@@ -1,0 +1,11 @@
+{{/*
+  Callout box shortcode.
+  Usage: {{< callout type="info" title="Note" >}} content {{< /callout >}}
+  Types: info, warning, tip, example
+*/}}
+{{ $type := .Get "type" | default "info" }}
+{{ $title := .Get "title" }}
+<aside class="callout callout--{{ $type }}" role="note">
+  {{ with $title }}<p class="callout-title"><strong>{{ . }}</strong></p>{{ end }}
+  <div class="callout-body">{{ .Inner | markdownify }}</div>
+</aside>
